@@ -1,134 +1,178 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zhengao Li - Personal Profile</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: Arial, sans-serif;
-            background: #f0f2f5;
-            color: #333;
-        }
-        
-        header {
-            background: linear-gradient(135deg, #4357ad, #48a9fe);
-            text-align: center;
-            color: #fff;
-            padding: 3rem 1rem;
-            margin-bottom: 2rem;
-        }
-        header h1 {
-            font-size: 2.2rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-        header p {
-            font-size: 1rem;
-            opacity: 0.9;
-        }
-        
-        main {
-            max-width: 800px;
-            margin: 0 auto 2rem;
-            background-color: #fff;
-            border-radius: 8px;
-            padding: 2rem;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
-        section + section {
-            margin-top: 1.5rem;
-        }
-        h2 {
-            color: #444;
-            margin-bottom: 0.5rem;
-            border-bottom: 2px solid #48a9fe;
-            display: inline-block;
-            padding-bottom: 0.25rem;
-            margin-top: 1rem;
-        }
-        p {
-            line-height: 1.6;
-            margin-bottom: 1rem;
-        }
-        ul {
-            margin-left: 1.5rem;
-            margin-bottom: 1rem;
-        }
-        li {
-            line-height: 1.6;
-        }
-        
-        .profile-pic-container {
-            text-align: center;
-            margin-bottom: 1.5rem;
-        }
-        .profile-pic {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            object-fit: cover;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zhengao Li</title>
+  <meta name="description" content="Zhengao Li — Ph.D. student in Computer Science and Engineering at the University of Connecticut.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --text: #1f1e1d;
+      --muted: #6b6a66;
+      --line: #e8e6dc;
+      --accent: #c96442;
+      --serif: "Source Serif 4", Georgia, serif;
+      --sans: "Inter", -apple-system, "Segoe UI", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1f1e1d;
+        --text: #ecebe6;
+        --muted: #a3a19a;
+        --line: #3a3936;
+        --accent: #e08a6a;
+      }
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 800px; margin: 0 auto; padding: 72px 24px 48px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-        footer {
-            background-color: #4357ad;
-            color: #fff;
-            text-align: center;
-            padding: 1rem 0;
-            font-size: 0.9rem;
-        }
-    </style>
+    .intro { display: flex; gap: 36px; align-items: center; margin-bottom: 56px; }
+    .avatar {
+      width: 152px; height: 152px; flex-shrink: 0;
+      border-radius: 50%; object-fit: cover;
+    }
+    .avatar.placeholder {
+      display: grid; place-items: center;
+      background: var(--line); color: var(--muted);
+      font-family: var(--serif); font-size: 2.6rem; letter-spacing: 0.02em;
+    }
+    h1 { font-size: 2.4rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
+    .role { color: var(--muted); margin-top: 6px; }
+    .links { font-family: var(--sans); font-size: 0.85rem; margin-top: 14px; display: flex; gap: 18px; flex-wrap: wrap; }
+
+    section { margin-top: 48px; }
+    h2 {
+      font-family: var(--sans); font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+      padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 20px;
+    }
+    p + p { margin-top: 1em; }
+
+
+    .note { font-family: var(--sans); font-size: 0.78rem; color: var(--muted); margin: -8px 0 20px; }
+    .pub + .pub { margin-top: 22px; }
+    .pub .title { font-weight: 600; line-height: 1.4; }
+    .pub .authors { font-size: 0.93rem; margin-top: 4px; }
+    .pub .venue { font-size: 0.93rem; color: var(--muted); font-style: italic; }
+    .plinks { font-family: var(--sans); font-size: 0.8rem; margin-top: 6px; display: flex; gap: 14px; }
+    .me { font-weight: 600; }
+
+    footer { margin-top: 72px; font-family: var(--sans); font-size: 0.8rem; color: var(--muted); }
+
+    @media (max-width: 560px) {
+      main { padding-top: 48px; }
+      .intro { flex-direction: column; align-items: flex-start; gap: 20px; }
+    }
+  </style>
 </head>
 <body>
+<main>
 
-    <header>
-        <h1>Zhengao Li</h1>
-        <p>Master's Student at Florida State University</p>
-    </header>
+  <header class="intro">
+    <!-- Photo placeholder. To use a real photo, replace this div with:
+         <img class="avatar" src="./photo.jpg" alt="Zhengao Li"> -->
+    <div class="avatar placeholder" aria-hidden="true">ZL</div>
+    <div>
+      <h1>Zhengao Li</h1>
+      <p class="role">Ph.D. student, Computer Science and Engineering<br>University of Connecticut</p>
+      <div class="links">
+        <a href="mailto:zhengao.li@uconn.edu">zhengao.li@uconn.edu</a>
+        <a href="https://scholar.google.com/citations?user=_Vu4Ae4AAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+        <a href="https://github.com/ZhengaoLi" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
 
-    <main>
-        <section>
-            <h2>About Me</h2>
-            <div class="profile-pic-container">
-                <img src="./photo.jpg" alt="Profile Picture" class="profile-pic">
-            </div>
-            <p>
-                Hello! My name is Zhengao Li. I am currently pursuing my Master's degree at Florida State University, specializing in artificial intelligence and machine learning. 
-                My passion lies in pushing the boundaries of AI to solve complex and impactful problems. 
-            </p>
-        </section>
+  <section>
+    <h2>About</h2>
+    <p>
+      I am a first-year Ph.D. student at the University of Connecticut, advised by
+      <a href="https://chuxuzhang.github.io/" target="_blank" rel="noopener">Prof. Chuxu Zhang</a>. Before that, I received my M.S. in Computer Science from
+      Florida State University, where I worked with <a href="https://yushundong.github.io/" target="_blank" rel="noopener">Prof. Yushun Dong</a>,
+      <a href="https://gaosh.github.io/" target="_blank" rel="noopener">Prof. Shangqian Gao</a>, and <a href="https://foodsci.oregonstate.edu/directory/people/luyao-ma" target="_blank" rel="noopener">Prof. Luyao Ma</a>.
+    </p>
+    <p>
+      My research asks how we should allocate query, sparsity, and inference budgets
+      to improve language models — spanning query-efficient distillation, adaptive
+      sparsity for LLM pruning, and compute-controlled evaluation of LLM agents.
+    </p>
+  </section>
 
-        <section>
-            <h2>Education</h2>
-            <ul>
-                <li><strong>Florida State University</strong> - Master of Science (2023 - Present)</li>
-            </ul>
-        </section>
+  <section>
+    <h2>Publications</h2>
+    <p class="note">* equal contribution</p>
 
-        <section>
-            <h2>Research Interests</h2>
-            <ul>
-                <li>Efficient Machine Learning</li>
-                <li>Large Language Models</li>
-            </ul>
-        </section>
+    <article class="pub">
+      <div class="title">MapSteal: Map-based Autonomous Knowledge Stealing Attack Against Large Language Models</div>
+      <div class="authors"><span class="me">Zhengao Li</span>, Chuxu Zhang, Yushun Dong</div>
+      <div class="venue">arXiv preprint, 2026</div>
+      <div class="plinks"><a href="https://arxiv.org/abs/2610.25626" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/ZhengaoLi/MapSteal" target="_blank" rel="noopener">Code</a></div>
+    </article>
 
-        <section>
-            <h2>Contact</h2>
-            <p>Email: <a href="mailto:zl23i@fsu.edu">ZL23I@fsu.edu</a></p>
-            <p>GitHub: <a href="https://github.com/ZhengaoLi" target="_blank">github.com/ZhengaoLi</a></p>
-        </section>
-    </main>
+    <article class="pub">
+      <div class="title">GroupMask: Layer-Adaptive Group-wise Sparsity for Semi-Structured LLM Pruning</div>
+      <div class="authors"><span class="me">Zhengao Li</span>*, Shuoqiu Li*, Xiaofang Zhang, Yukai Jin, Gokcen Kestor, Yanfu Zhang, Yiming Zeng, Bin Ren, Chuxu Zhang, Shangqian Gao</div>
+      <div class="venue">arXiv preprint, 2026</div>
+      <div class="plinks"><a href="https://arxiv.org/abs/2609.33977" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/ZhengaoLi/GroupMask" target="_blank" rel="noopener">Code</a></div>
+    </article>
 
-    <footer>
-        <p>&copy; 2025 Zhengao Li. All rights reserved.</p>
-    </footer>
+    <article class="pub">
+      <div class="title">ToMoE: Converting Dense Large Language Models to Mixture-of-Experts through Dynamic Structural Pruning</div>
+      <div class="authors">Shangqian Gao, Hua Ting, Reza Shirkavand, Chi-Heng Lin, Zheng Tang, <span class="me">Zhengao Li</span>, Longge Yuan, Fangyi Li, Zeyu Zhang, Alireza Ganjdanesh, Lou Qian, Xu Jie, Yen-Chang Hsu</div>
+      <div class="venue">Transactions on Machine Learning Research (TMLR), 2026</div>
+      <div class="plinks"><a href="https://openreview.net/pdf?id=RFHq46pjb6" target="_blank" rel="noopener">Paper</a></div>
+    </article>
 
+    <article class="pub">
+      <div class="title">Query-Efficient Domain Knowledge Stealing Against Large Language Models</div>
+      <div class="authors"><span class="me">Zhengao Li</span>, Xiaopeng Yuan, Bolin Shen, Kien Le, Haohan Wang, Xugui Zhou, Shangqian Gao, Yushun Dong</div>
+      <div class="venue">AAAI 2026</div>
+      <div class="plinks"><a href="https://doi.org/10.1609/aaai.v40i38.40456" target="_blank" rel="noopener">Paper</a></div>
+    </article>
+
+    <article class="pub">
+      <div class="title">FinanceLLM: A Survey of Large Language Models in Finance</div>
+      <div class="authors">Ojas Nimase, <span class="me">Zhengao Li</span>, Xinyu Wei, Jinglin Hu, Luojia Liu, Kangyi Zhao, Yue Zhao, Yushun Dong</div>
+      <div class="venue">Findings of EMNLP 2026</div>
+      <div class="plinks"><a href="https://aclanthology.org/2026.findings-emnlp.2265/" target="_blank" rel="noopener">Paper</a></div>
+    </article>
+
+    <article class="pub">
+      <div class="title">Avocado ripeness classification using handheld Raman spectroscopy: addressing data imbalance with machine learning and resampling techniques</div>
+      <div class="authors">In-Hwan Lee, <span class="me">Zhengao Li</span>, Luyao Ma</div>
+      <div class="venue">Food Chemistry, 2026</div>
+        <div class="plinks"><a href="https://www.sciencedirect.com/science/article/pii/S0308814626002190" target="_blank" rel="noopener">Paper</a></div>
+    </article>
+    <article class="pub">
+      <div class="title">Deep learning enabled rapid detection of live bacteria in the presence of food debris</div>
+      <div class="authors">Hyeon Woo Park*, <span class="me">Zhengao Li</span>*, Luyao Ma, Nitin Nitin</div>
+      <div class="venue">npj Science of Food, 2025</div>
+        <div class="plinks"><a href="https://www.nature.com/articles/s41538-025-00636-z" target="_blank" rel="noopener">Paper</a></div>
+    </article>
+    <article class="pub">
+      <div class="title">Explainable AI and mobile imaging for non-destructive avocado ripeness and internal quality assessment to reduce food waste</div>
+      <div class="authors">In-Hwan Lee, <span class="me">Zhengao Li</span>, Luyao Ma</div>
+      <div class="venue">Current Research in Food Science, 2025</div>
+        <div class="plinks"><a href="https://pubmed.ncbi.nlm.nih.gov/41019612/" target="_blank" rel="noopener">Paper</a></div>
+    </article>
+  </section>
+
+  <footer>© 2026 Zhengao Li</footer>
+
+</main>
 </body>
 </html>
