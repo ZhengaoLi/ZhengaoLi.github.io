@@ -52,7 +52,9 @@
     }
     h1 { font-size: 2.4rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
     .role { color: var(--muted); margin-top: 6px; }
-    .links { font-family: var(--sans); font-size: 0.85rem; margin-top: 14px; display: flex; gap: 18px; flex-wrap: wrap; }
+    .links { font-family: var(--sans); font-size: 0.85rem; margin-top: 14px; display: flex; gap: 20px; flex-wrap: wrap; }
+    .links a { display: inline-flex; align-items: center; gap: 6px; }
+    .links svg { width: 15px; height: 15px; flex-shrink: 0; }
 
     section { margin-top: 48px; }
     h2 {
@@ -90,9 +92,10 @@
       <h1>Zhengao Li</h1>
       <p class="role">Ph.D. student, Computer Science and Engineering<br>University of Connecticut</p>
       <div class="links">
-        <a href="mailto:zhengao.li@uconn.edu">zhengao.li@uconn.edu</a>
-        <a href="https://scholar.google.com/citations?user=_Vu4Ae4AAAAJ" target="_blank" rel="noopener">Google Scholar</a>
-        <a href="https://github.com/ZhengaoLi" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:zhengao.li@uconn.edu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>zhengao.li@uconn.edu</a>
+        <a href="https://scholar.google.com/citations?user=_Vu4Ae4AAAAJ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.3V16c0 1.2 2.7 2.5 6 2.5s6-1.3 6-2.5v-4.7"/><path d="M22 9.5V14"/></svg>Google Scholar</a>
+        <a href="https://github.com/ZhengaoLi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/zhengao-li/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
       </div>
     </div>
   </header>
@@ -106,9 +109,12 @@
       <a href="https://gaosh.github.io/" target="_blank" rel="noopener">Prof. Shangqian Gao</a>, and <a href="https://foodsci.oregonstate.edu/directory/people/luyao-ma" target="_blank" rel="noopener">Prof. Luyao Ma</a>.
     </p>
     <p>
-      My research asks how we should allocate query, sparsity, and inference budgets
-      to improve language models — spanning query-efficient distillation, adaptive
-      sparsity for LLM pruning, and compute-controlled evaluation of LLM agents.
+      My research focuses on <strong>self-evolving LLM agents</strong> — agents that keep
+      improving from their own experience through memory, retrieval, and lightweight
+      parameter updates. I am particularly interested in making this improvement
+      efficient and measurable: telling genuine adaptation apart from simply spending
+      more compute. Previously, I worked on query-efficient knowledge distillation and
+      adaptive sparsity for LLM pruning.
     </p>
   </section>
 
